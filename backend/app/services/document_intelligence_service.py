@@ -29,6 +29,7 @@ class DocumentIntelligenceService:
 
     INVOICE_MODEL = "prebuilt-invoice"
     RECEIPT_MODEL = "prebuilt-receipt"
+    READ_MODEL = "prebuilt-read"
 
     def __init__(self, settings: DocumentIntelligenceSettings | None = None) -> None:
         settings = settings or DocumentIntelligenceSettings()
@@ -44,6 +45,14 @@ class DocumentIntelligenceService:
     def analyze_receipt(self, path: Path) -> AnalyzeResult:
         """Run a local PDF/PNG/JPEG through the prebuilt-receipt model."""
         return self._analyze(self.RECEIPT_MODEL, path)
+
+    def read_text(self, path: Path) -> str:
+        """Extract the plain text of a document with the cheap prebuilt-read model.
+
+        This is the OCR step the pipeline runs before classification, so the
+        classifier can decide invoice vs receipt without a full extraction.
+        """
+        return self._analyze(self.READ_MODEL, path).content or ""
 
     def _analyze(self, model_id: str, path: Path) -> AnalyzeResult:
         """Upload document bytes to a prebuilt model and wait for the result."""
