@@ -8,6 +8,9 @@ from azure.ai.documentintelligence.models import AnalyzeDocumentRequest, Analyze
 from azure.core.credentials import AzureKeyCredential
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.schemas import Invoice, Receipt
+from app.services._document_mapping import map_invoice, map_receipt
+
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 
@@ -53,6 +56,18 @@ class DocumentIntelligenceService:
         classifier can decide invoice vs receipt without a full extraction.
         """
         return self._analyze(self.READ_MODEL, path).content or ""
+
+    def extract_invoice(self, path: Path) -> Invoice:
+        """Analyze with prebuilt-invoice and map the result into the Invoice schema."""
+        result = self.analyze_invoice(path)
+        document = (result.documents or [None])[0]
+        return map_invoice(document.fields or {} if document else {})
+
+    def extract_receipt(self, path: Path) -> Receipt:
+        """Analyze with prebuilt-receipt and map the result into the Receipt schema."""
+        result = self.analyze_receipt(path)
+        document = (result.documents or [None])[0]
+        return map_receipt(document.fields or {} if document else {})
 
     def _analyze(self, model_id: str, path: Path) -> AnalyzeResult:
         """Upload document bytes to a prebuilt model and wait for the result."""
