@@ -6,9 +6,17 @@ from app.pipeline.classification import (
     DocumentClassifier,
     DocumentType,
 )
+from app.pipeline.gl_classification import (
+    GL_CATALOG,
+    GeneralLedgerClassifier,
+    GLAccount,
+    GLClassification,
+    GLCode,
+)
 from app.pipeline.steps import (
     ClassifyStep,
     ExtractStep,
+    GLClassifyStep,
     ReadStep,
     ValidateStep,
     build_default_pipeline,
@@ -31,10 +39,17 @@ __all__ = [
     "ClassifyStep",
     "ExtractStep",
     "ValidateStep",
+    "GLClassifyStep",
     # classification
     "DocumentClassification",
     "DocumentClassifier",
     "DocumentType",
+    # general-ledger categorization
+    "GeneralLedgerClassifier",
+    "GLClassification",
+    "GLAccount",
+    "GL_CATALOG",
+    "GLCode",
     # validation
     "ValidationIssue",
     "ValidationReport",

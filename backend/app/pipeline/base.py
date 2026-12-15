@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from app.pipeline.classification import DocumentClassification
+from app.pipeline.gl_classification import GLClassification
 from app.pipeline.validation import ValidationReport
 from app.schemas import Invoice, Receipt
 
@@ -28,6 +29,7 @@ class PipelineContext:
     classification: DocumentClassification | None = None
     document: Invoice | Receipt | None = None
     validation: ValidationReport | None = None
+    gl_classification: GLClassification | None = None
 
     # Progress tracking: where the run is right now, and which steps are finished.
     current_step: str | None = None
